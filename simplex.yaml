@@ -1,0 +1,25 @@
+project_name: "tutor"
+package_name: "tutor"
+features_path: "lib/features"
+test_path: "test/features"
+default_api: "graphql"
+interactive: true
+features:
+  upload:
+    api: "graphql"
+    paging: false
+  exams:
+    api: "graphql"
+    paging: false
+  attempt:
+    api: "graphql"
+    paging: false
+  evaluation:
+    api: "graphql"
+    paging: false
+  analytics:
+    api: "graphql"
+    paging: false
+  dashboard:
+    api: "graphql"
+    paging: false
