@@ -1,20 +1,18 @@
-# Write your GraphQL operation here.
-# This is a stub — replace with your actual query or mutation.
-#
-# Example query:
-#
-# query GetDashboard {
-#   dashboard {
-#     id
-#     # add fields
-#   }
-# }
-#
-# After filling in the query, run:
-#   get-graphql-schema <GRAPHQL_ENDPOINT> > lib/graphql/schema.graphql
-#   dart run build_runner build --delete-conflicting-outputs
+query GetDashboardExams {
+  exams {
+    id
+    title
+    topic
+    difficulty
+    status
+    createdAt
+  }
+}
 
-#query Dashboard {
-  # TODO: implement
-  #placeholder
-#}
+query GetDashboardMaterials {
+  materials {
+    id
+    title
+    createdAt
+  }
+}

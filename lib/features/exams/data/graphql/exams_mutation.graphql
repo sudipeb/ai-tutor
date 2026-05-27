@@ -1,0 +1,37 @@
+mutation CreateExam($input: ExamInput!) {
+  createExam(input: $input) {
+    success
+    exam {
+      id
+      title
+      status
+    }
+  }
+}
+
+mutation DeleteExam($id: ID!) {
+  deleteExam(id: $id) {
+    success
+    id
+  }
+}
+
+mutation GenerateQuestions($examId: ID!) {
+  generateQuestions(examId: $examId) {
+    status
+    examId
+    questionsGenerated
+    message
+    questions {
+      id
+      examId
+      questionType
+      question
+      options
+      correctAnswer
+      explanation
+      difficulty
+      topic
+    }
+  }
+}

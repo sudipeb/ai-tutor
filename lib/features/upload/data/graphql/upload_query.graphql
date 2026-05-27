@@ -1,20 +1,19 @@
-# Write your GraphQL operation here.
-# This is a stub — replace with your actual query or mutation.
-#
-# Example query:
-#
-# query GetUpload {
-#   upload {
-#     id
-#     # add fields
-#   }
-# }
-#
-# After filling in the query, run:
-#   get-graphql-schema <GRAPHQL_ENDPOINT> > lib/graphql/schema.graphql
-#   dart run build_runner build --delete-conflicting-outputs
+query GetMaterials {
+  materials {
+    id
+    title
+    filePath
+    rawText
+    createdAt
+  }
+}
 
-#query Upload {
-  # TODO: implement
-  #placeholder
-#}
+query GetMaterial($id: ID!) {
+  materials(id: $id) {
+    id
+    title
+    filePath
+    rawText
+    createdAt
+  }
+}

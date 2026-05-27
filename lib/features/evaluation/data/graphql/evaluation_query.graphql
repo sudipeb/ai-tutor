@@ -1,20 +1,12 @@
-# Write your GraphQL operation here.
-# This is a stub — replace with your actual query or mutation.
-#
-# Example query:
-#
-# query GetEvaluation {
-#   evaluation {
-#     id
-#     # add fields
-#   }
-# }
-#
-# After filling in the query, run:
-#   get-graphql-schema <GRAPHQL_ENDPOINT> > lib/graphql/schema.graphql
-#   dart run build_runner build --delete-conflicting-outputs
-
-#query Evaluation {
-  # TODO: implement
-  #placeholder
-#}
+query GetExamResults($examId: ID!, $attemptId: ID!) {
+  examResults(examId: $examId, attemptId: $attemptId) {
+    examId
+    attemptId
+    studentId
+    status
+    totalQuestions
+    answeredQuestions
+    questions
+    answers
+  }
+}

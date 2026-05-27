@@ -1,0 +1,21 @@
+targets:
+  $default:
+    builders:
+      ferry_generator|graphql_builder:
+        enabled: true
+        options:
+          schema: tutor|lib/graphql/schema.graphql
+          type_overrides:
+            Upload:
+              name: MultipartFile
+              import: 'package:dio/dio.dart'
+            JSON:
+              name: JsonObject
+              import: 'package:built_value/json_object.dart'
+      ferry_generator|serializer_builder:
+        enabled: true
+        options:
+          schema: tutor|lib/graphql/schema.graphql
+          custom_serializers:
+            - import: 'package:tutor/core/graphql/multipart_serializer.dart'
+              name: MultipartFileSerializer

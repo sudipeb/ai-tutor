@@ -1,0 +1,183 @@
+"""Exposes a URL that specifies the behavior of this scalar."""
+directive @specifiedBy(
+  """The URL that specifies the behavior of this scalar."""
+  url: String!
+) on SCALAR
+
+"""Indicates an Input Object is a OneOf Input Object."""
+directive @oneOf on INPUT_OBJECT
+
+input AnswerSubmitInput {
+  questionId: String!
+  selectedOptionIndex: Int = null
+  answerText: String = null
+}
+
+type CreateExamPayload {
+  success: Boolean!
+  exam: Exam!
+}
+
+"""Date with time (isoformat)"""
+scalar DateTime
+
+type DeletePayload {
+  success: Boolean!
+  id: ID!
+}
+
+enum DifficultyLevel {
+  EASY
+  MEDIUM
+  HARD
+}
+
+type Exam {
+  id: ID!
+  materialId: String!
+  title: String!
+  description: String
+  durationMinutes: Int!
+  numQuestions: Int!
+  topic: String!
+  difficulty: DifficultyLevel
+  status: ExamStatus!
+  questions: [Question!]!
+  createdAt: DateTime!
+}
+
+type ExamAnalysis {
+  examId: String!
+  attemptId: String!
+  totalQuestions: Int!
+  answeredQuestions: Int!
+  unansweredQuestions: Int!
+  totalScore: Float!
+  totalPossible: Float!
+  percentage: Float!
+  grade: String!
+  evaluatedAt: String!
+  questionBreakdown: JSON!
+}
+
+input ExamInput {
+  title: String!
+  materialId: String!
+  description: String! = ""
+  durationMinutes: Int! = 60
+  numQuestions: Int! = 10
+  topic: String! = ""
+}
+
+type ExamResultsPayload {
+  examId: String!
+  attemptId: String!
+  studentId: String
+  status: String!
+  totalQuestions: Int!
+  answeredQuestions: Int!
+  questions: JSON!
+  answers: JSON!
+}
+
+enum ExamStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+type GenerateQuestionsPayload {
+  status: String!
+  examId: String!
+  questionsGenerated: Int!
+  questions: [Question!]!
+  message: String!
+}
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](https://ecma-international.org/wp-content/uploads/ECMA-404_2nd_edition_december_2017.pdf).
+"""
+scalar JSON
+
+type Material {
+  id: ID!
+  title: String!
+  filePath: String
+  rawText: String
+  createdAt: DateTime!
+}
+
+input MaterialInput {
+  title: String!
+  filePath: String! = ""
+  rawText: String! = ""
+}
+
+type Mutation {
+  uploadMaterial(file: Upload!): UploadMaterialPayload!
+  updateMaterial(id: ID!, input: MaterialInput!): Material
+  deleteMaterial(id: ID!): DeletePayload!
+  createExam(input: ExamInput!): CreateExamPayload!
+  deleteExam(id: ID!): DeletePayload!
+  generateQuestions(examId: ID!): GenerateQuestionsPayload!
+  submitExam(examId: ID!, answers: [AnswerSubmitInput!]!, studentId: String! = "student"): SubmitExamPayload!
+}
+
+type Query {
+  materials(id: ID = null): [Material!]!
+  exams(id: ID = null): [Exam!]!
+  examResults(examId: ID!, attemptId: ID!): ExamResultsPayload
+}
+
+type Question {
+  id: ID!
+  examId: String!
+  questionType: QuestionType!
+  question: String!
+  options: [String!]!
+  correctAnswer: String!
+  explanation: String
+  difficulty: DifficultyLevel!
+  topic: String!
+}
+
+type QuestionFeedback {
+  questionId: ID!
+  isCorrect: Boolean
+  score: Float!
+  feedback: String!
+  explanation: String!
+  requiresManualReview: Boolean!
+}
+
+enum QuestionType {
+  MCQ
+  TRUE_FALSE
+  SHORT_ANSWER
+  SUBJECTIVE
+  FILL_BLANK
+  VIVA
+}
+
+type SubmitExamPayload {
+  status: String!
+  examId: String!
+  attemptId: String!
+  score: Float!
+  percentage: Float!
+  totalQuestions: Int!
+  answeredQuestions: Int!
+  feedback: [QuestionFeedback!]!
+  analysis: ExamAnalysis!
+}
+
+"""Represents a file upload."""
+scalar Upload
+
+type UploadMaterialPayload {
+  status: String!
+  materialId: String!
+  materialTitle: String!
+  message: String!
+}
+

@@ -9,7 +9,7 @@ abstract class UploadState with _$UploadState {
     @Default(BlocStatus.initial()) BlocStatus status,
     
     UploadModel? data,
-    
+    String? examId,
     // TODO: add additional state fields as needed
   }) = _UploadState;
 }

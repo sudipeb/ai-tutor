@@ -1,0 +1,25 @@
+mutation UploadMaterial($file: Upload!) {
+  uploadMaterial(file: $file) {
+    status
+    materialId
+    materialTitle
+    message
+  }
+}
+
+mutation UpdateMaterial($id: ID!, $input: MaterialInput!) {
+  updateMaterial(id: $id, input: $input) {
+    id
+    title
+    filePath
+    rawText
+    createdAt
+  }
+}
+
+mutation DeleteMaterial($id: ID!) {
+  deleteMaterial(id: $id) {
+    success
+    id
+  }
+}

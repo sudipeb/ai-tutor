@@ -8,8 +8,6 @@ abstract class ExamsState with _$ExamsState {
   const factory ExamsState({
     @Default(BlocStatus.initial()) BlocStatus status,
     
-    ExamsModel? data,
-    
-    // TODO: add additional state fields as needed
+    @Default([]) List<GGetExamsData_exams> exams,
   }) = _ExamsState;
 }

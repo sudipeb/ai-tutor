@@ -1,0 +1,33 @@
+mutation SubmitExam($examId: ID!, $answers: [AnswerSubmitInput!]!, $studentId: String!) {
+  submitExam(examId: $examId, answers: $answers, studentId: $studentId) {
+    status
+    examId
+    attemptId
+    score
+    percentage
+    totalQuestions
+    answeredQuestions
+    feedback {
+      questionId
+      isCorrect
+      score
+      feedback
+      explanation
+      requiresManualReview
+    }
+    analysis {
+      examId
+      attemptId
+      totalQuestions
+      answeredQuestions
+      unansweredQuestions
+      totalScore
+      totalPossible
+      percentage
+      grade
+      evaluatedAt
+      questionBreakdown
+    }
+  }
+}
+
