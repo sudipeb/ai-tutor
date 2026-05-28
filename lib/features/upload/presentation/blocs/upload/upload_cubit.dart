@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:ferry/ferry.dart';
+import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:simplex/simplex_base.dart';
@@ -22,18 +23,22 @@ class UploadCubit extends SimplexCubit<UploadState> {
 
     try {
       // 1. Upload Material
-      final uploadReq = GUploadMaterialReq((b) => b
-        ..fetchPolicy = FetchPolicy.NoCache
-        ..vars.file = MultipartFile.fromFileSync(filePath, filename: filePath.split('/').last));
+      final uploadReq = GUploadMaterialReq(
+        (b) => b
+          ..fetchPolicy = FetchPolicy.NoCache
+          ..vars.file = MultipartFile.fromFileSync(filePath, filename: filePath.split('/').last),
+      );
 
       final uploadRes = await _client.request(uploadReq).firstWhere((r) => !r.loading);
 
       if (uploadRes.hasErrors || uploadRes.data == null) {
-        print('Upload Material Error: ${uploadRes.graphqlErrors}');
-        print('Upload Material LinkException: ${uploadRes.linkException}');
-        throw Exception(uploadRes.graphqlErrors?.firstOrNull?.message ?? 
-                        uploadRes.linkException?.toString() ?? 
-                        'Upload failed (data is null)');
+        debugPrint('Upload Material Error: ${uploadRes.graphqlErrors}');
+        debugPrint('Upload Material LinkException: ${uploadRes.linkException}');
+        throw Exception(
+          uploadRes.graphqlErrors?.firstOrNull?.message ??
+              uploadRes.linkException?.toString() ??
+              'Upload failed (data is null)',
+        );
       }
 
       final materialId = uploadRes.data!.uploadMaterial.materialId;
@@ -52,11 +57,13 @@ class UploadCubit extends SimplexCubit<UploadState> {
       final createRes = await _client.request(createReq).firstWhere((r) => !r.loading);
 
       if (createRes.hasErrors || createRes.data == null || !createRes.data!.createExam.success) {
-        print('Create Exam Error: ${createRes.graphqlErrors}');
-        print('Create Exam LinkException: ${createRes.linkException}');
-        throw Exception(createRes.graphqlErrors?.firstOrNull?.message ?? 
-                        createRes.linkException?.toString() ?? 
-                        'Exam creation failed');
+        debugPrint('Create Exam Error: ${createRes.graphqlErrors}');
+        debugPrint('Create Exam LinkException: ${createRes.linkException}');
+        throw Exception(
+          createRes.graphqlErrors?.firstOrNull?.message ??
+              createRes.linkException?.toString() ??
+              'Exam creation failed',
+        );
       }
 
       final examId = createRes.data!.createExam.exam.id;
@@ -66,16 +73,22 @@ class UploadCubit extends SimplexCubit<UploadState> {
       final genRes = await _client.request(genReq).firstWhere((r) => !r.loading);
 
       if (genRes.hasErrors || genRes.data == null) {
-        print('Generate Questions Error: ${genRes.graphqlErrors}');
-        print('Generate Questions LinkException: ${genRes.linkException}');
-        throw Exception(genRes.graphqlErrors?.firstOrNull?.message ?? 
-                        genRes.linkException?.toString() ?? 
-                        'Question generation failed');
+        debugPrint('Generate Questions Error: ${genRes.graphqlErrors}');
+        debugPrint('Generate Questions LinkException: ${genRes.linkException}');
+        throw Exception(
+          genRes.graphqlErrors?.firstOrNull?.message ??
+              genRes.linkException?.toString() ??
+              'Question generation failed',
+        );
       }
 
       emit(state.copyWith(status: const BlocStatus.success(), examId: examId));
     } catch (e) {
       emit(state.copyWith(status: BlocStatus.error(error: e.toString())));
     }
+  }
+
+  void reset() {
+    emit(const UploadState(status: BlocStatus.initial()));
   }
 }

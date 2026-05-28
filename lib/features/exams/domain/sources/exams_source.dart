@@ -1,9 +1,3 @@
-/// Created on: 2026-05-21 13:57:39
-/// Generated with Simplex CLI
-import 'package:fpdart/fpdart.dart';
-
-// STUB: Remove this typedef after GraphQL types are generated
-// EXPECTED_TYPE: GExamsData
 typedef GExamsData = dynamic;
 
 /// Abstract source contract for [Exams].
@@ -12,5 +6,3 @@ typedef GExamsData = dynamic;
 abstract class ExamsSource {
   Future<GExamsData?> getExams();
 }
-
-

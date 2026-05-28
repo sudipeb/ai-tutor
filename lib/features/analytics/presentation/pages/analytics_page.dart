@@ -1,5 +1,3 @@
-/// Created on: 2026-05-21 13:58:55
-/// Generated with Simplex CLI
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';

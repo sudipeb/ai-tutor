@@ -49,6 +49,34 @@ class _UploadPageState extends State<UploadPage> {
                     ),
                   ],
                 ),
+                error: (message) => Padding(
+                  padding: const EdgeInsets.all(24.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.error_outline, color: Colors.red, size: 80),
+                      const SizedBox(height: 24),
+                      Text(
+                        'Generation Failed',
+                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        message ?? 'An unknown error occurred during question generation.',
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.red[700]),
+                      ),
+                      const SizedBox(height: 32),
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          context.read<UploadCubit>().reset();
+                        },
+                        icon: const Icon(Icons.refresh),
+                        label: const Text('Try Again'),
+                      ),
+                    ],
+                  ),
+                ),
                 success: (_) {
                   if (state.examId != null) {
                     return Column(

@@ -1,9 +1,3 @@
-/// Created on: 2026-05-21 13:57:55
-/// Generated with Simplex CLI
-import 'package:fpdart/fpdart.dart';
-
-// STUB: Remove this typedef after GraphQL types are generated
-// EXPECTED_TYPE: GAttemptData
 typedef GAttemptData = dynamic;
 
 /// Abstract source contract for [Attempt].
@@ -12,5 +6,3 @@ typedef GAttemptData = dynamic;
 abstract class AttemptSource {
   Future<GAttemptData?> getAttempt();
 }
-
-

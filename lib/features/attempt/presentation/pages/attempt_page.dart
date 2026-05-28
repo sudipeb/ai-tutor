@@ -70,17 +70,20 @@ class AttemptPage extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text('${index + 1}. ${q.question}', style: Theme.of(context).textTheme.titleMedium),
-                            const SizedBox(height: 16),
-                            ...q.options.map(
-                              (option) => RadioListTile<String>(
-                                title: Text(option),
-                                value: option,
-                                groupValue: currentAnswer,
-                                onChanged: (val) {
-                                  if (val != null) {
-                                    context.read<AttemptCubit>().recordAnswer(q.id, val);
-                                  }
-                                },
+                            RadioGroup<String>(
+                              groupValue: currentAnswer,
+                              onChanged: (val) {
+                                if (val != null) {
+                                  context.read<AttemptCubit>().recordAnswer(q.id, val);
+                                }
+                              },
+                              child: Column(
+                                children: q.options.map(
+                                  (option) => RadioListTile<String>(
+                                    title: Text(option),
+                                    value: option,
+                                  ),
+                                ).toList(),
                               ),
                             ),
                           ],

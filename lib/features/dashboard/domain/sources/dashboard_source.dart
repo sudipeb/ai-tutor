@@ -1,9 +1,3 @@
-/// Created on: 2026-05-21 13:59:08
-/// Generated with Simplex CLI
-import 'package:fpdart/fpdart.dart';
-
-// STUB: Remove this typedef after GraphQL types are generated
-// EXPECTED_TYPE: GDashboardData
 typedef GDashboardData = dynamic;
 
 /// Abstract source contract for [Dashboard].
@@ -12,5 +6,3 @@ typedef GDashboardData = dynamic;
 abstract class DashboardSource {
   Future<GDashboardData?> getDashboard();
 }
-
-

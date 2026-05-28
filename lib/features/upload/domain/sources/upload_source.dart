@@ -1,9 +1,3 @@
-/// Created on: 2026-05-21 13:57:25
-/// Generated with Simplex CLI
-import 'package:fpdart/fpdart.dart';
-
-// STUB: Remove this typedef after GraphQL types are generated
-// EXPECTED_TYPE: GUploadData
 typedef GUploadData = dynamic;
 
 /// Abstract source contract for [Upload].
@@ -12,5 +6,3 @@ typedef GUploadData = dynamic;
 abstract class UploadSource {
   Future<GUploadData?> getUpload();
 }
-
-

@@ -1,6 +1,3 @@
-/// Created on: 2026-05-21 13:58:55
-/// Generated with Simplex CLI
-
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 
@@ -10,7 +7,6 @@ import 'package:tutor/features/analytics/data/models/analytics_model.dart';
 
 
 import 'package:simplex/simplex_base.dart';
-import 'package:simplex/simplex_errors.dart';
 import 'package:simplex/simplex_forms.dart';
 
 

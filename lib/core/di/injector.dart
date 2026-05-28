@@ -7,5 +7,5 @@ final GetIt getIt = GetIt.instance;
 
 @InjectableInit(initializerName: 'initGetIt')
 Future<void> configureInjection() async {
-  await getIt.initGetIt();
+  getIt.initGetIt();
 }

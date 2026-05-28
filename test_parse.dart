@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/material.dart';
 import 'package:gql/language.dart';
 
 void main() {
@@ -8,11 +9,10 @@ void main() {
       final content = file.readAsStringSync();
       try {
         parseString(content);
-        print("Success: ${file.path}");
+        debugPrint("Success: ${file.path}");
       } catch (e) {
-        print("Error in ${file.path}: $e");
+        debugPrint("Error in ${file.path}: $e");
       }
     }
   }
 }
-

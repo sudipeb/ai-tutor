@@ -1,6 +1,5 @@
-/// Created on: 2026-05-21 13:57:39
-/// Generated with Simplex CLI
 
+import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 
@@ -23,25 +22,26 @@ class ExamsCubit extends SimplexCubit<ExamsState> {
     emit(state.copyWith(status: const BlocStatus.loading()));
 
     try {
-      print("[ExamsCubit] Fetching exams from backend...");
+      debugPrint("[ExamsCubit] Fetching exams from backend...");
       final req = GGetExamsReq((b) => b..fetchPolicy = FetchPolicy.NoCache);
-      
+
       final res = await _client.request(req).firstWhere((r) => !r.loading);
-      print("[ExamsCubit] Exams response received. HasErrors: ${res.hasErrors}, LinkException: ${res.linkException}, GraphQLErrors: ${res.graphqlErrors}");
+      debugPrint(
+        "[ExamsCubit] Exams response received. HasErrors: ${res.hasErrors}, LinkException: ${res.linkException}, GraphQLErrors: ${res.graphqlErrors}",
+      );
 
       if (res.hasErrors || res.data?.exams == null) {
-        throw Exception(res.graphqlErrors?.firstOrNull?.message ?? res.linkException?.toString() ?? 'Failed to fetch exams');
+        throw Exception(
+          res.graphqlErrors?.firstOrNull?.message ?? res.linkException?.toString() ?? 'Failed to fetch exams',
+        );
       }
 
       final examsList = res.data!.exams.toList();
-      print("[ExamsCubit] Successfully fetched ${examsList.length} exams.");
+      debugPrint("[ExamsCubit] Successfully fetched ${examsList.length} exams.");
 
-      emit(state.copyWith(
-        status: const BlocStatus.success(),
-        exams: examsList,
-      ));
+      emit(state.copyWith(status: const BlocStatus.success(), exams: examsList));
     } catch (e) {
-      print("[ExamsCubit] Error fetching exams: $e");
+      debugPrint("[ExamsCubit] Error fetching exams: $e");
       emit(state.copyWith(status: BlocStatus.error(error: e.toString())));
     }
   }
